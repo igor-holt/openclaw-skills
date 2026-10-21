@@ -1,7 +1,7 @@
 ---
 # OpenClaw Skills (Genesis Conductor Layer) — by @invariantx
 
-**@invariantx** (Igor Holt) — https://x.com/invariantx
+**@invariantx** (Igor Holt) — https://x.com/holt_igor
 
 Production-grade agent infrastructure extracted from previous Genesis Conductor sessions (soul capsules, clawbot-grok persistent state patterns, A2A coordination, thermodynamic verification mindset).
 
