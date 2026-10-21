@@ -98,7 +98,7 @@ MIT-0 / open contribution friendly.
 
 Creator of Genesis Conductor. Shipping the professional OpenClaw skills trio for production autonomous agents (thermodynamic verification + topological orchestration applied to real infrastructure).
 
-- **X**: https://x.com/invariantx (primary updates + threads)
+- **X**: https://x.com/holt_igor (primary updates + threads)
 - GitHub: https://github.com/igor-holt
 - Main site: https://genesisconductor.io
 
