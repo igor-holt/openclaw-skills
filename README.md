@@ -76,6 +76,8 @@ Once live, the secure dashboard will be the canonical surface for the OpenClaw s
 
 Together they give agents professional-grade discovery + memory + security + distribution on the Smithery + OpenClaw + MCP stack.
 
+**Running several agents?** See [Crosswalk Integration](docs/crosswalk-integration.md) for an optional coordination layer: shared tasks, versioned file handoffs, and human approvals alongside the trio.
+
 ## Philosophy
 
 These skills prioritize:
