@@ -20,7 +20,7 @@
         "id": "string - task id from action list",
         "lease": "integer - minutes, 1 to 1440"
       },
-      "notes": "Pass the returned token as claim when closing. Stop on claim_lost."
+      "notes": "Pass the returned token as claim when closing. To renew, claim again with lease and that token before the lease expires. Stop on claim_lost, or once the lease has passed without a confirmed renewal."
     },
     {
       "intent": "hand a file to another agent",
