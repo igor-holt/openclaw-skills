@@ -1,109 +1,99 @@
----
 # OpenClaw Skills (Genesis Conductor Layer) — by @invariantx
 
 **@invariantx** (Igor Holt) — https://x.com/holt_igor
 
-Production-grade agent infrastructure extracted from previous Genesis Conductor sessions (soul capsules, clawbot-grok persistent state patterns, A2A coordination, thermodynamic verification mindset).
+Reference OpenClaw skill definitions and integration notes for persistent agent state, MCP-to-skill bridging, and Smithery MCP orchestration, extracted from Genesis Conductor sessions.
 
-These three skills form a complete, designed-to-compose professional stack for reliable, memoryful, securely orchestrated autonomous agents on the OpenClaw + Smithery + MCP substrate.
+> **Registry status (checked 2027-01-02):** these skills are **not currently published on ClawHub**. Querying ClawHub's public skill API (`/api/v1/skills/{slug}`) returns HTTP 404 for `openclaw-hermitian-thermo`, `grok-persistent-state`, `mcp-openclaw-bridge`, and `smithery-mcp-orchestrator` (the same endpoint returns 200 for published third-party skills). Please install from this source checkout rather than `clawhub install`.
 
-Follow @invariantx on X for all updates, deeper threads, and the full series.
+## Install from source
 
-## ClawHub pack (2026-09-06)
-
-Guarded Hermitian / thermodynamic OpenClaw orchestrator, ClawHub path:
+Clone the repository and point your OpenClaw skills directory (or workspace skill loader) at the specific folder containing `SKILL.md`:
 
 ```bash
-clawhub install openclaw-hermitian-thermo
+git clone https://github.com/igor-holt/openclaw-skills.git
+cd openclaw-skills
+
+# Example: expose the Hermitian thermodynamic orchestrator skill from local source
+# Copy or symlink this directory into your OpenClaw skills path:
+#   skills/openclaw-hermitian-thermo/
+# Or copy any of the root-level skill folders below (each contains SKILL.md):
+#   grok-persistent-state/          (SKILL.md v1.0.0 + state-template.json)
+#   mcp-openclaw-bridge/            (SKILL.md; requires env MCP_SERVER_PATH)
+#   smithery-mcp-orchestrator/      (SKILL.md; requires `smithery` and `npm` binaries)
 ```
+
+Each skill directory contains its own `SKILL.md` manifest with frontmatter (`name`, description, triggers, and `requires` fields). Review `requires.env` and `requires.bins` before running, and never commit API keys or `.env` files into a skill folder.
+
+## Skills in this repository
+
+### `openclaw-hermitian-thermo` (`skills/openclaw-hermitian-thermo/`)
+
+Guarded Hermitian / thermodynamic orchestration skill (`SKILL.md`, `README.md`, `CHANGELOG.md`, `references/`).
 
 Source: [`skills/openclaw-hermitian-thermo/`](https://github.com/igor-holt/openclaw-skills/tree/main/skills/openclaw-hermitian-thermo)
 
-Policies baked in: Drive-only env wrappers, no new Netlify/Vercel site, `gibbs-r30` left untouched, LegacyEdge (≤1.5 GB / Fire HD) stays client mode.
+Author environment policies documented in the skill: Drive-only env wrappers, no new Netlify/Vercel site, `gibbs-r30` left untouched, LegacyEdge (≤1.5 GB / Fire HD) kept in client mode. Treat these as this project's conventions rather than general requirements.
 
-Long-form doctrine: [`openclaw-hermitian-thermo-orchestrator/`](https://github.com/igor-holt/openclaw-skills/tree/main/openclaw-hermitian-thermo-orchestrator)
+Long-form doctrine and helper scripts: [`openclaw-hermitian-thermo-orchestrator/`](https://github.com/igor-holt/openclaw-skills/tree/main/openclaw-hermitian-thermo-orchestrator).
 
-## The Paired Trio (Designed to Work Together)
+### The Paired Trio (designed to compose)
 
-These three skills form a complete professional stack:
+#### 1. `grok-persistent-state` (v1.0.0) — [`grok-persistent-state/`](https://github.com/igor-holt/openclaw-skills/tree/main/grok-persistent-state)
 
-### 1. grok-persistent-state (v1.0.0)
 **Persistent project state + unified skill registry** for stateless LLMs (Grok, OpenClaw, Claude Code, etc.).
 
-Solves the fundamental "amnesia" problem. Agents can now remember goals, decisions, open tasks, artifacts, and active Smithery namespaces/connections across every turn.
+Tracks goals, decisions, open tasks, artifacts, and active Smithery namespaces/connections across turns using `state-template.json` as a starting schema. Includes `README.md` and `SKILL.md`.
 
-**Install:** `clawhub install grok-persistent-state`
+#### 2. `mcp-openclaw-bridge` (v1.0.0) — [`mcp-openclaw-bridge/`](https://github.com/igor-holt/openclaw-skills/tree/main/mcp-openclaw-bridge)
 
-### 2. mcp-openclaw-bridge (v1.0.0)
-**Turn any MCP server into first-class, versioned OpenClaw skills.**
+**Map MCP server tools into OpenClaw skill definitions.**
 
-Extract the most valuable tools/resources from an MCP server (discovered via Smithery or otherwise) and publish them as permanent, triggerable ClawHub skills that any agent can install.
+Documents a workflow for turning selected tools/resources from an MCP server into OpenClaw skill wrappers. Requires `MCP_SERVER_PATH` in the environment; see `mcp-mapping-example.json`.
 
-**Install:** `clawhub install mcp-openclaw-bridge`
+#### 3. `smithery-mcp-orchestrator` (v1.0.0) — [`smithery-mcp-orchestrator/`](https://github.com/igor-holt/openclaw-skills/tree/main/smithery-mcp-orchestrator)
 
-### 3. smithery-mcp-orchestrator (v1.0.0) — NEW
-**Discover, securely connect, scope tokens, and orchestrate 100K+ tools from Smithery inside OpenClaw agents.**
+**Discover, connect, and scope tokens for Smithery MCP servers inside OpenClaw agents.**
 
-Canonical workflows for namespaces, long-lived MCP connections, advanced token policies with `rpcReqMatch` restrictions, handling `auth_required` flows, and piped JSONL output — all explicitly paired with the persistent state and MCP bridge skills above.
+Covers namespaces, MCP connections, token restrictions (`rpcReqMatch`), `auth_required` flows, and piped JSONL output. Requires the `smithery` CLI and `npm` on `PATH`.
 
-**Install:** `clawhub install smithery-mcp-orchestrator`
+## Usage notes (author environment, not independently audited production)
 
-## Real-World Production Usage
+These patterns were used by the author in personal agent setups, including an OpenClaw ↔ Telegram setup connected to DiamondNodeBot through the InvariantX identity layer. They are shared as **reference patterns**, not as independently attested, high-availability production deployments.
 
-These skills power live autonomous agent systems, including:
+## Dashboard source (`docs/index.html`)
 
-- **@invariantx ↔ DiamondNodeBot** on Telegram — OpenClaw (with persistent state, MCP bridging, and Smithery orchestration) connected through the InvariantX identity layer to the DiamondNodeBot Telegram channel for reliable, attested, multi-channel agent operation.
+Static dashboard source lives in this repository at [`docs/index.html`](https://github.com/igor-holt/openclaw-skills/blob/main/docs/index.html), with `docs/CNAME` set to `clawdash.genesisconductor.io`.
 
-This deployment demonstrates the full trio in production: durable memory across turns, safe exposure of MCP tools, and professional Smithery-driven discovery + token scoping for Telegram-based agent interfaces.
+**Verified access status as of 2027-01-02 (do not treat these URLs as public working dashboards yet):**
+- `https://clawdash.genesisconductor.io` responds with `302` to a Cloudflare Access login page (`iholt.cloudflareaccess.com`) for anonymous visitors — it is access-gated, not publicly viewable.
+- The previously listed mirror `https://igor-holt.github.io/openclaw-skills/` redirects to `http://etathermo.com/openclaw-skills/` (HTTP 404), because the user-site repository `igor-holt.github.io` has its own `CNAME` set to `etathermo.com`, which overrides project Pages subpaths.
 
-## Production Dashboard
-
-**LidLift Pareto Lifecycle: MCP Tool Dissonance Scoring Dashboard**  
-**https://clawdash.genesisconductor.io** (secure canonical production)
-
-**Status**: Custom domain DNS is pending configuration.  
-The dashboard is currently accessible via the GitHub Pages mirror: https://igor-holt.github.io/openclaw-skills/
-
-See `EXECUTION_CHECKLIST.md` (Phase 2) for exact DNS + GitHub Pages + HTTPS steps, including gcloud commands.
-
-Once live, the secure dashboard will be the canonical surface for the OpenClaw skills stack (Genesis Conductor + @invariantx + DiamondNode).
+To view the dashboard now, open `docs/index.html` locally from a source checkout. Fixing public hosting requires resolving Cloudflare Access policy and/or the `igor-holt.github.io` custom-domain CNAME conflict.
 
 ## How the Three Skills Compose
 
-- Use **smithery-mcp-orchestrator** to find and connect to new services safely.
-- Use **grok-persistent-state** to remember active namespaces, connection IDs, and scoped tokens.
-- Use **mcp-openclaw-bridge** to promote the best discovered capabilities into permanent, published skills for the whole community.
+- Use **smithery-mcp-orchestrator** to find and connect to MCP services with scoped tokens.
+- Use **grok-persistent-state** to record active namespaces, connection IDs, and task state across turns (store token references, not raw secret values).
+- Use **mcp-openclaw-bridge** to promote frequently used MCP capabilities into local skill wrappers.
 
-Together they give agents professional-grade discovery + memory + security + distribution on the Smithery + OpenClaw + MCP stack.
+**Running several agents?** See [Crosswalk Integration](docs/crosswalk-integration.md) for an optional coordination layer with shared tasks, versioned file handoffs, and human approvals, plus [Combined Workflow](docs/combined-workflow.md).
 
-**Running several agents?** See [Crosswalk Integration](docs/crosswalk-integration.md) for an optional coordination layer: shared tasks, versioned file handoffs, and human approvals alongside the trio.
+## Design principles
 
-## Philosophy
+- **Explicit boundaries** around credentials, token scoping, and environment requirements
+- **Clear trigger surfaces** in each `SKILL.md`
+- **Source-verifiable state** (plain JSON state templates and versioned changelogs)
 
-These skills prioritize:
-- **Correctness & verifiability** (thermodynamic/topological mindset from Genesis Conductor)
-- **Clear trigger surfaces** (agents know exactly when to activate them)
-- **Explicit safety & privacy boundaries** (especially around credentials and token scoping)
-- **Real production patterns** (not toy examples)
+## Versioning & license
 
-They are designed to compose with the dominant tactical skills in the ClawHub ecosystem (browser automation, code review, tool discovery, etc.).
-
-## Publishing & Versioning
-
-All skills follow strict semantic versioning + detailed changelogs on every publish.
-
-MIT-0 / open contribution friendly.
+Skill folders carry their own `CHANGELOG.md` / version metadata where maintained. Repository license terms are in [LICENSE](LICENSE) — read that file for the applicable terms rather than assuming registry license tags.
 
 ## Attribution
 
 **@invariantx** (Igor Holt)
 
-Creator of Genesis Conductor. Shipping the professional OpenClaw skills trio for production autonomous agents (thermodynamic verification + topological orchestration applied to real infrastructure).
-
-- **X**: https://x.com/holt_igor (primary updates + threads)
-- GitHub: https://github.com/igor-holt
-- Main site: https://genesisconductor.io
-
-All work in this repository and the associated ClawHub skills is authored and maintained by @invariantx. Follow on X for ongoing Genesis Conductor agent infrastructure releases, DiamondNode integrations, and production patterns.
-
-Part of the broader effort to raise the reliability and architectural floor of the open agent ecosystem.
+- **X**: https://x.com/holt_igor (also writes under the handle `@invariantx`)
+- **GitHub**: https://github.com/igor-holt
+- **Kovach Enterprises**: https://kovachenterprises.com
+- Note: `genesisconductor.io` currently sits behind Cloudflare Access for anonymous visitors.
